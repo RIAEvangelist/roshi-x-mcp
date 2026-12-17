@@ -1,5 +1,5 @@
 {
-  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-07-09/server.schema.json",
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "io.github.RIAEvangelist/roshi-x-mcp",
   "description": "Local X (Twitter) MCP via TWiN's Bridge: posts, threads, video uploads, DMs, cadence & vault.",
   "repository": {
@@ -9,10 +9,9 @@
   "version": "0.1.2",
   "packages": [
     {
-      "registry_type": "pypi",
+      "registryType": "pypi",
       "identifier": "roshi-x-mcp",
       "version": "0.1.2",
-      "runtime_hint": "python",
       "transport": {
         "type": "stdio"
       }
