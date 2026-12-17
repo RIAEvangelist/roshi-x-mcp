@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "roshi-x-mcp"
-version = "0.1.1"
+version = "0.1.2"
 description = "Roshi's X MCP — 100% local X (Twitter) MCP powered by TWiN's Bridge MV3: Home Timeline, Posts & Threads, Native Video Uploader, Direct Messages, Bookmarks, Lists, Analytics, Recurring Series Cadence Engine, DPAPI-encrypted X API v2, Offline Archive Importer, SHA-256 FTS5 vault, and dry-run-safe Studio dashboard."
 readme = "README.md"
 license = "MIT"
@@ -47,6 +47,7 @@ dependencies = [
     "mcp>=1.6.0",
     "httpx>=0.27.0",
     "playwright>=1.48.0",
+    "tzdata>=2024.1; sys_platform == 'win32'",
 ]
 
 [project.optional-dependencies]
