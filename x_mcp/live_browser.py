@@ -449,7 +449,7 @@ class XBrowserController:
         ctx, page, opened_new = client.open_context_and_page(
             target_url,
             match_prefixes=["https://x.com/compose/post", "https://x.com/"],
-            activate=True,
+            activate=False,
             service_name=SERVICE_NAME,
             status_text="Publishing X post",
         )
@@ -546,7 +546,7 @@ class XBrowserController:
         ctx, page, opened_new = client.open_context_and_page(
             "https://x.com/compose/post",
             match_prefixes=["https://x.com/compose/post", "https://x.com/"],
-            activate=True,
+            activate=False,
             service_name=SERVICE_NAME,
             status_text=f"Publishing {len(cleaned)}-post X thread",
         )
@@ -651,7 +651,7 @@ class XBrowserController:
         ctx, page, opened_new = client.open_context_and_page(
             "https://x.com/compose/post",
             match_prefixes=["https://x.com/compose/post", "https://x.com/"],
-            activate=True,
+            activate=False,
             service_name=SERVICE_NAME,
             status_text=f"Uploading X video ({size_mb} MB)",
         )
@@ -752,7 +752,7 @@ class XBrowserController:
         ctx, page, opened_new = client.open_context_and_page(
             target_url,
             match_prefixes=["https://x.com/messages"],
-            activate=True,
+            activate=False,
             service_name=SERVICE_NAME,
             status_text="Sending X Direct Message",
         )
