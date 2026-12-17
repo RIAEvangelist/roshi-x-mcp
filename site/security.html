@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Privacy &amp; Safety — Roshi's X MCP</title>
+<link rel="icon" href="assets/logo.png" type="image/png" />
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+<header class="nav">
+  <a class="brand" href="index.html"><img src="assets/logo.png" alt="Logo" />Roshi's X MCP</a>
+  <nav>
+    <a href="index.html">Overview</a>
+    <a href="surfaces.html">Surfaces &amp; Cadence</a>
+    <a href="tools.html">MCP Tools &amp; CLI</a>
+    <a class="active" href="security.html">Privacy &amp; Safety</a>
+    <a href="https://github.com/RIAEvangelist/roshi-x-mcp">GitHub Repo</a>
+  </nav>
+</header>
+<main>
+  <h1>Privacy, Security &amp; Dry-Run Safety</h1>
+  <ul>
+    <li><strong>Dry-Run First by Default:</strong> Every outbound post, thread, video upload, DM, and cadence enqueue defaults to <code>dry_run=True</code> and requires explicit <code>dry_run=False, confirm=True</code>.</li>
+    <li><strong>DPAPI / Authenticated Encryption:</strong> Optional X API v2 OAuth2/Bearer tokens are encrypted at rest with Windows DPAPI or <code>0600</code> PBKDF2-HMAC-SHA256. Raw tokens and <code>auth_token</code> / <code>ct0</code> cookies are never echoed or logged.</li>
+    <li><strong>CLI-Locked Policy:</strong> Lock <code>read_only_mode</code>, ignore lists, and redaction rules from the terminal via <code>roshi-x-cli policy lock</code>.</li>
+    <li><strong>Local-Only Default:</strong> Studio binds to <code>127.0.0.1</code> behind <code>https://roshi.x.local/</code>. Intranet (LAN) access is strictly opt-in with Bearer authentication and offline QR pairing.</li>
+  </ul>
+</main>
+<footer>MIT © RIAEvangelist (Roshi) · <a href="https://github.com/RIAEvangelist/roshi-x-mcp">GitHub Repository</a></footer>
+</body>
+</html>

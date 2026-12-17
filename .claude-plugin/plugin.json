@@ -1,0 +1,12 @@
+{
+  "name": "roshi-x-mcp",
+  "version": "0.1.0",
+  "description": "100% local X (Twitter) MCP powered by TWiN's Bridge MV3 — Timeline, Threads, Native Video Uploader, Direct Messages, Cadence Engine, and SHA-256 FTS5 Vault.",
+  "author": {
+    "name": "RIAEvangelist (Roshi)",
+    "url": "https://github.com/RIAEvangelist"
+  },
+  "homepage": "https://riaevangelist.github.io/roshi-x-mcp/",
+  "repository": "https://github.com/RIAEvangelist/roshi-x-mcp",
+  "mcpServers": "./.mcp.json"
+}

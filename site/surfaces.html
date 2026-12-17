@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Surfaces &amp; Cadence — Roshi's X MCP</title>
+<link rel="icon" href="assets/logo.png" type="image/png" />
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+<header class="nav">
+  <a class="brand" href="index.html"><img src="assets/logo.png" alt="Logo" />Roshi's X MCP</a>
+  <nav>
+    <a href="index.html">Overview</a>
+    <a class="active" href="surfaces.html">Surfaces &amp; Cadence</a>
+    <a href="tools.html">MCP Tools &amp; CLI</a>
+    <a href="security.html">Privacy &amp; Safety</a>
+    <a href="https://github.com/RIAEvangelist/roshi-x-mcp">GitHub Repo</a>
+  </nav>
+</header>
+<main>
+  <h1>Surfaces &amp; Recurring Cadence Engine</h1>
+  <table>
+    <thead><tr><th>Surface</th><th>Live Browser (TWiN's Bridge)</th><th>Offline Archive</th><th>Dry-Run Outbound</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Home &amp; Posts</strong></td><td>Timeline &amp; profile post capture</td><td><code>tweets.js</code></td><td><code>publish_x_post</code></td></tr>
+      <tr><td><strong>Threads</strong></td><td>Multi-post composer &amp; char check</td><td>FTS5 thread search</td><td><code>publish_x_thread</code></td></tr>
+      <tr><td><strong>Native Video</strong></td><td>Large <code>.mp4</code>/<code>.mov</code> uploader + polling</td><td>—</td><td><code>upload_x_video_post</code></td></tr>
+      <tr><td><strong>Cadence Engine</strong></td><td>Timezone-aware weekday slots</td><td>Exportable JSON/CSV</td><td><code>manage_cadence</code></td></tr>
+      <tr><td><strong>Direct Messages</strong></td><td>Live DM inbox sync</td><td><code>direct-messages.js</code></td><td><code>send_x_dm</code></td></tr>
+      <tr><td><strong>Bookmarks, Lists &amp; Notifications</strong></td><td>Live sync &amp; watch rules</td><td><code>like.js</code>, <code>account.js</code></td><td>Read-only vault + alerts</td></tr>
+    </tbody>
+  </table>
+  <h2>How the Cadence Engine Works</h2>
+  <ol>
+    <li>Create a series via <code>manage_cadence(action="create_series", slug="...", weekdays=["tue","thu"], post_time_local="09:30", timezone="America/Chicago")</code>.</li>
+    <li>Stage episodes with video paths, copy, and thread replies via <code>manage_cadence(action="add_item", ...)</code>.</li>
+    <li>Preview exact timestamps and character checks via <code>manage_cadence(action="plan", slug="...")</code>.</li>
+    <li>Confirm &amp; lock slots into the schedule queue via <code>manage_cadence(action="enqueue", slug="...", dry_run=False, confirm=True)</code>.</li>
+  </ol>
+</main>
+<footer>MIT © RIAEvangelist (Roshi) · <a href="https://github.com/RIAEvangelist/roshi-x-mcp">GitHub Repository</a></footer>
+</body>
+</html>

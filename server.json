@@ -1,0 +1,21 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-07-09/server.schema.json",
+  "name": "io.github.RIAEvangelist/roshi-x-mcp",
+  "description": "100% local X (Twitter) MCP powered by TWiN's Bridge MV3 — Timeline, Posts & Threads, Native Video Uploader, Direct Messages, Bookmarks, Lists, Recurring Series Cadence Engine, Official X API v2, Offline Archive Importer, SHA-256 FTS5 vault, and dry-run-safe Studio dashboard.",
+  "repository": {
+    "url": "https://github.com/RIAEvangelist/roshi-x-mcp",
+    "source": "github"
+  },
+  "version": "0.1.0",
+  "packages": [
+    {
+      "registry_type": "pypi",
+      "identifier": "roshi-x-mcp",
+      "version": "0.1.0",
+      "runtime_hint": "python",
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ]
+}
