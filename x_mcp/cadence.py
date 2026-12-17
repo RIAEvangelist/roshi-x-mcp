@@ -127,6 +127,7 @@ def plan_and_enqueue_cadence(
     slug: str,
     start_after_iso: str = "",
     schedule_mode: str | None = None,
+    avoid_other_cadences: bool = True,
     dry_run: bool = True,
     confirm: bool = False,
 ) -> dict[str, Any]:
@@ -154,12 +155,16 @@ def plan_and_enqueue_cadence(
             "planned": [],
         }
 
-    # Avoid dates already occupied by scheduled items in this cadence
+    # Avoid dates already occupied by scheduled items in this cadence (and optionally other cadences)
     occupied_dates = {
         str(it.get("scheduled_for") or "")[:10]
         for it in items
         if it.get("status") in ("scheduled", "published") and it.get("scheduled_for")
     }
+    if avoid_other_cadences:
+        for sp in vault.list_scheduled_posts(status="scheduled", limit=500):
+            if sp.get("schedule_at"):
+                occupied_dates.add(str(sp["schedule_at"])[:10])
     slots = generate_cadence_slots(
         count=len(staged),
         weekdays=series.get("weekdays") or ["tue", "thu"],
