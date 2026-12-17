@@ -149,3 +149,47 @@ def test_cadence_slot_generation_and_enqueue(tmp_path: Path) -> None:
     committed = plan_and_enqueue_cadence(vault, slug="demo-series", start_after_iso="2026-12-16T22:00:00-06:00", dry_run=False, confirm=True)
     assert committed["status"] == "enqueued"
     assert len(vault.list_scheduled_posts()) == 1
+
+
+def test_live_browser_silent_background_and_beforeunload_disarm(tmp_path: Path) -> None:
+    """Ensure X browser automation never steals OS focus (activate=True) and disarms beforeunload before closing."""
+    import ast
+    from x_mcp import live_browser
+
+    tree = ast.parse(Path(live_browser.__file__).read_text(encoding="utf-8"))
+    for node in ast.walk(tree):
+        if isinstance(node, ast.keyword) and node.arg in ("activate", "focus_window"):
+            assert not (isinstance(node.value, ast.Constant) and node.value.value is True), (
+                f"live_browser.py must never pass {node.arg}=True (steals OS focus during meetings)"
+            )
+
+    events: list[str] = []
+
+    class DummyClient:
+        def dispatch(self, action: str, params: dict, timeout: float = 10.0):
+            events.append(f"dispatch:{action}:{params.get('method', '')}")
+            if params.get("method") == "Runtime.evaluate":
+                assert params.get("params", {}).get("includeCommandLineAPI") is True
+                assert "beforeunload" in params.get("params", {}).get("expression", "")
+            return {"ok": True}
+
+    class DummyPage:
+        tab_id = 42
+
+        def evaluate(self, script, arg=None):
+            events.append("evaluate")
+            return True
+
+        def clear_indicator(self):
+            events.append("clear_indicator")
+
+        def close(self):
+            events.append("close")
+
+    vault = XVault(vault_dir=tmp_path / "vault", config_dir=tmp_path / "state")
+    ctrl = live_browser.XBrowserController(vault=vault)
+    ctrl._safe_close_page(DummyClient(), DummyPage(), opened_new=True, had_focus_emulation=True)
+
+    assert events.index("dispatch:cdp.command:Runtime.evaluate") < events.index("clear_indicator")
+    assert events.index("clear_indicator") < events.index("close")
+    assert "dispatch:cdp.command:Emulation.setFocusEmulationEnabled" in events
