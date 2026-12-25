@@ -18,6 +18,8 @@
   <a href="https://riaevangelist.github.io/roshi-x-mcp/surfaces.html">Surfaces &amp; Cadence</a> ·
   <a href="https://riaevangelist.github.io/roshi-x-mcp/tools.html">MCP Tools &amp; CLI</a> ·
   <a href="https://riaevangelist.github.io/roshi-x-mcp/security.html">Privacy &amp; Safety</a> ·
+  <a href="https://roshi.thewizardnexus.com/"><strong>Roshi Storefront</strong></a> &middot;
+  <a href="https://thewizardnexus.com/"><strong>The Wizard Nexus</strong></a> &middot;
   <a href="https://github.com/RIAEvangelist/roshi-x-mcp"><strong>GitHub Repository</strong></a>
 </p>
 
@@ -96,8 +98,20 @@ roshi-x-cli hosting open-dashboard
 roshi-x-cli policy lock
 ```
 
----
+## Accessibility & Internationalization (WAI-ARIA 1.2 + 10 Locales)
+
+The documentation site and local status/intranet UI ([`site/i18n.js`](site/i18n.js), [`x_mcp/dashboard.py`](x_mcp/dashboard.py), [`x_mcp/hosting.py`](x_mcp/hosting.py), [`x_mcp/lan_share.py`](x_mcp/lan_share.py)) provide accessible, localized interfaces:
+- **WAI-ARIA 1.2 & Keyboard Ergonomics:** Semantic landmarks, skip-to-content navigation, accessible labels/status announcements, responsive mobile layouts, and keyboard focus management.
+- **10 Languages with RTL Support (`Intl.Locale`):** Browser auto-detection and switcher support for `en`, `es`, `fr`, `de`, `ja`, `ko`, `zh`, `ar` (RTL `dir="rtl"`), `pt`, `hi`.
+
+## The Wizard Nexus & Roshi Ecosystem
+
+**Roshi's X MCP** (`v0.1.2`) is built by **RIAEvangelist (Roshi)** as part of **The Wizard Nexus (TWiN)** local-first X timeline, archive, and human-gated cadence ecosystem:
+- **The Wizard Nexus:** [https://thewizardnexus.com/](https://thewizardnexus.com/) | **Technology & Architecture:** [https://thewizardnexus.com/technology.html](https://thewizardnexus.com/technology.html)
+- **Roshi MCP Environment & Storefront:** [https://roshi.thewizardnexus.com/](https://roshi.thewizardnexus.com/)
+- **Companion TWiN Platforms:** **Redress** ([https://redress.thewizardnexus.com/](https://redress.thewizardnexus.com/)) | **Sentinel** ([https://sentinel.thewizardnexus.com/](https://sentinel.thewizardnexus.com/)) | **PreCrisis** ([https://precrisis.ai/](https://precrisis.ai/))
+- **Documentation Site:** [https://riaevangelist.github.io/roshi-x-mcp/](https://riaevangelist.github.io/roshi-x-mcp/)
 
 ## License
 
-MIT © [RIAEvangelist (Roshi)](https://github.com/RIAEvangelist)
+MIT License. See [LICENSE](LICENSE). Commercial storefront and ecosystem information: [https://roshi.thewizardnexus.com/](https://roshi.thewizardnexus.com/).
