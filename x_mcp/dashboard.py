@@ -48,7 +48,7 @@ ASSETS_DIR = Path(__file__).resolve().parent.parent / "assets"
 
 
 STUDIO_HTML = """<!DOCTYPE html>
-<html lang="en">
+<html lang="en" dir="ltr">
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -67,13 +67,31 @@ STUDIO_HTML = """<!DOCTYPE html>
     --green: #34d399;
     --amber: #f59e0b;
     --red: #f87171;
-    --text: #e2e8f0;
-    --muted: #94a3b8;
+    --text: #eef4fb;
+    --muted: #b6c5d8;
     --left-w: 260px;
     --right-w: 310px;
   }
   * { box-sizing: border-box; }
+  html { color-scheme: dark; }
   html, body { margin: 0; padding: 0; background: var(--bg); color: var(--text); font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; height: 100%; overflow: hidden; }
+  .sr-only {
+    position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+    overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
+  }
+  .skip-link {
+    position: absolute; inset-inline-start: 12px; top: -120px; z-index: 200;
+    padding: 9px 14px; border-radius: 9px; background: #f4d489; color: #08101c;
+    font-weight: 800; text-decoration: none; box-shadow: 0 10px 28px rgba(0, 0, 0, 0.65);
+  }
+  .skip-link:focus, .skip-link:focus-visible { top: 10px; }
+  a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible, [tabindex]:focus-visible {
+    outline: 3px solid #f4d489; outline-offset: 2px;
+  }
+  .lang-select {
+    width: auto; min-width: 96px; padding: 5px 8px; font-size: 12px;
+    background: #070e19; color: var(--text); border: 1px solid var(--border); border-radius: 8px;
+  }
   .topbar {
     height: 58px; display: flex; align-items: center; justify-content: space-between;
     padding: 0 18px; background: rgba(14, 25, 44, 0.96); border-bottom: 1px solid var(--border);
@@ -159,45 +177,70 @@ STUDIO_HTML = """<!DOCTYPE html>
   @keyframes mokuPulse { 0%, 100% { transform: scale(1); } 48% { transform: scale(1.04, 0.96); } }
   @keyframes rippleOut { 0%, 40% { transform: scale(0.7); opacity: 0; } 50% { opacity: 0.7; } 100% { transform: scale(1.85); opacity: 0; } }
 
-  .modal-backdrop { position: fixed; inset: 0; background: rgba(4, 8, 16, 0.78); display: none; align-items: center; justify-content: center; z-index: 1000; }
+  .modal-backdrop { position: fixed; inset: 0; background: rgba(4, 8, 16, 0.78); display: none; align-items: center; justify-content: center; z-index: 1000; padding: 16px; }
   .modal-backdrop.open { display: flex; }
   .modal { background: var(--panel); border: 1px solid var(--gold); border-radius: 14px; max-width: 440px; width: 92%; padding: 20px; }
+  @media (max-width: 960px) {
+    html, body { height: auto; min-height: 100%; overflow-y: auto; overflow-x: hidden; }
+    .topbar { height: auto; flex-wrap: wrap; padding: 10px 12px; gap: 8px; }
+    .top-actions { flex-wrap: wrap; width: 100%; }
+    .shell, body.hide-left .shell, body.hide-right .shell, body.theater .shell {
+      display: flex; flex-direction: column; height: auto;
+    }
+    .rail { border: none; border-bottom: 1px solid var(--border); overflow: visible; }
+    .rail.right { border: none; border-top: 1px solid var(--border); }
+    .resizer { display: none; }
+    .main { padding: 14px 12px; overflow: visible; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important;
+    }
+  }
 </style>
 </head>
 <body>
-<div class="topbar">
+<a class="skip-link" href="#main-studio" id="skipToMain" data-i18n="skip_main">Skip to live X Studio workspace</a>
+<div id="studioLiveStatus" class="sr-only" role="status" aria-live="polite"></div>
+<header class="topbar" role="banner">
   <div class="brand">
     <img src="/assets/logo.png" alt="Roshi's X MCP" />
     <div>
-      <div class="title">Roshi's X Studio</div>
-      <div class="sub">100% Local-First · TWiN's Bridge MV3 · Cadence Engine</div>
+      <h1 class="title" style="margin:0;" data-i18n="studio_title">Roshi's X Studio</h1>
+      <div class="sub" data-i18n="studio_sub">100% Local-First · TWiN's Bridge MV3 · Cadence Engine</div>
     </div>
   </div>
   <div class="top-actions">
+    <label for="studioLangSelect" class="sr-only">Language</label>
+    <select id="studioLangSelect" class="lang-select" aria-label="Select studio language">
+      <option value="en">English</option><option value="es">Español</option><option value="fr">Français</option><option value="de">Deutsch</option><option value="ja">日本語</option><option value="ko">한국어</option><option value="zh">中文</option><option value="ar">العربية</option><option value="pt">Português</option><option value="hi">हिन्दी</option>
+    </select>
     <span id="hostBadge" class="pill green">LOCAL ONLY</span>
-    <button class="pill" onclick="toggleLeft()">Left Rail</button>
-    <button class="pill" onclick="toggleRight()">Right Rail</button>
-    <button class="pill" onclick="toggleTheater()" title="Shortcut: T">Theater (T)</button>
-    <button class="pill" onclick="toggleFullscreen()" title="Shortcut: F">Fullscreen (F)</button>
-    <button id="installPill" class="pill gold" style="display:none" onclick="openInstallModal()">Install App</button>
+    <button type="button" class="pill" id="toggleLeftBtn" aria-expanded="true" aria-controls="leftRail" onclick="toggleLeft()">Left Rail</button>
+    <button type="button" class="pill" id="toggleRightBtn" aria-expanded="true" aria-controls="rightRail" onclick="toggleRight()">Right Rail</button>
+    <button type="button" class="pill" id="toggleTheaterBtn" aria-pressed="false" onclick="toggleTheater()" title="Shortcut: T">Theater (T)</button>
+    <button type="button" class="pill" id="toggleFullscreenBtn" aria-pressed="false" onclick="toggleFullscreen()" title="Shortcut: F">Fullscreen (F)</button>
+    <button type="button" id="installPill" class="pill gold" style="display:none" onclick="openInstallModal()">Install App</button>
   </div>
-</div>
+</header>
 
 <div class="shell">
-  <aside class="rail left">
-    <button class="nav-btn active" data-tab="overview" onclick="switchTab('overview', this)">Overview &amp; Status</button>
-    <button class="nav-btn" data-tab="cadence" onclick="switchTab('cadence', this)">Cadence &amp; Queue <span id="navCadCount" class="badge gold">0</span></button>
-    <button class="nav-btn" data-tab="vault" onclick="switchTab('vault', this)">Vault &amp; Search <span id="navPostCount" class="badge">0</span></button>
-    <button class="nav-btn" data-tab="composer" onclick="switchTab('composer', this)">Dry-Run Composer</button>
-    <button class="nav-btn" data-tab="hosting" onclick="switchTab('hosting', this)">Intranet &amp; Connect</button>
+  <aside id="leftRail" class="rail left" aria-label="Studio workspace navigation and ecosystem">
+    <div id="leftTabList" role="tablist" aria-orientation="vertical" aria-label="Studio workspace sections">
+      <button id="tab-btn-overview" type="button" role="tab" aria-selected="true" aria-controls="tab-overview" tabindex="0" class="nav-btn active" data-tab="overview" onclick="switchTab('overview', this)">Overview &amp; Status</button>
+      <button id="tab-btn-cadence" type="button" role="tab" aria-selected="false" aria-controls="tab-cadence" tabindex="-1" class="nav-btn" data-tab="cadence" onclick="switchTab('cadence', this)">Cadence &amp; Queue <span id="navCadCount" class="badge gold">0</span></button>
+      <button id="tab-btn-vault" type="button" role="tab" aria-selected="false" aria-controls="tab-vault" tabindex="-1" class="nav-btn" data-tab="vault" onclick="switchTab('vault', this)">Vault &amp; Search <span id="navPostCount" class="badge">0</span></button>
+      <button id="tab-btn-composer" type="button" role="tab" aria-selected="false" aria-controls="tab-composer" tabindex="-1" class="nav-btn" data-tab="composer" onclick="switchTab('composer', this)">Dry-Run Composer</button>
+      <button id="tab-btn-hosting" type="button" role="tab" aria-selected="false" aria-controls="tab-hosting" tabindex="-1" class="nav-btn" data-tab="hosting" onclick="switchTab('hosting', this)">Intranet &amp; Connect</button>
+    </div>
     <div class="card" style="margin-top:16px">
       <h3>Ecosystem</h3>
       <div id="ecoList" style="font-size:12px;color:var(--muted);line-height:1.8">Loading…</div>
     </div>
   </aside>
-  <div class="resizer" id="resLeft"></div>
+  <div class="resizer" id="resLeft" role="separator" aria-orientation="vertical" aria-label="Resize left navigation panel" tabindex="0"></div>
 
-  <main class="main">
+  <main id="main-studio" class="main" tabindex="-1">
     <div id="loader" class="mokugyo-loader">
       <div class="mokugyo-stage">
         <div class="mokugyo-ripple"></div>
@@ -207,7 +250,7 @@ STUDIO_HTML = """<!DOCTYPE html>
       <div style="font-size:12px;color:var(--gold);letter-spacing:0.06em">TUNING ROSHI'S X STUDIO…</div>
     </div>
 
-    <div id="tab-overview" class="tab-panel" style="display:none">
+    <div id="tab-overview" class="tab-panel" role="tabpanel" aria-labelledby="tab-btn-overview" style="display:none">
       <div class="hero-banner"><img src="/assets/roshi-x-mcp-header.png" alt="Roshi's X MCP Sanctuary Banner" onerror="this.parentElement.style.display='none'" /></div>
       <div class="grid-4" id="statsGrid"></div>
       <div class="card">
@@ -216,7 +259,7 @@ STUDIO_HTML = """<!DOCTYPE html>
       </div>
     </div>
 
-    <div id="tab-cadence" class="tab-panel" style="display:none">
+    <div id="tab-cadence" class="tab-panel" role="tabpanel" aria-labelledby="tab-btn-cadence" style="display:none" hidden>
       <div class="card">
         <h3>Recurring Series Cadences (Roshi's MCPs &amp; KEMPO Showdown)</h3>
         <div id="cadenceList" style="font-size:13px;color:var(--muted)">No cadences yet.</div>
@@ -227,24 +270,26 @@ STUDIO_HTML = """<!DOCTYPE html>
       </div>
     </div>
 
-    <div id="tab-vault" class="tab-panel" style="display:none">
+    <div id="tab-vault" class="tab-panel" role="tabpanel" aria-labelledby="tab-btn-vault" style="display:none" hidden>
       <div class="card">
         <h3>FTS5 Vault Search</h3>
         <div class="row" style="margin-bottom:10px">
-          <input id="searchInput" placeholder="Search posts, threads, DMs, bookmarks, notifications…" onkeydown="if(event.key==='Enter') runSearch()" />
-          <button class="btn cyan" onclick="runSearch()">Search</button>
+          <label for="searchInput" class="sr-only">Search X vault</label>
+          <input id="searchInput" style="flex:1 1 200px" aria-label="Search X vault" placeholder="Search posts, threads, DMs, bookmarks, notifications…" onkeydown="if(event.key==='Enter') runSearch()" />
+          <button type="button" class="btn cyan" onclick="runSearch()">Search</button>
         </div>
         <div id="searchResults"></div>
       </div>
     </div>
 
-    <div id="tab-composer" class="tab-panel" style="display:none">
+    <div id="tab-composer" class="tab-panel" role="tabpanel" aria-labelledby="tab-btn-composer" style="display:none" hidden>
       <div class="card">
         <h3>Dry-Run Draft Composer (Never Publishes Silently)</h3>
-        <textarea id="draftBody" placeholder="Draft an X post or hook (280 chars standard)…"></textarea>
+        <label for="draftBody" class="sr-only">Draft X post</label>
+        <textarea id="draftBody" aria-label="Draft X post" placeholder="Draft an X post or hook (280 chars standard)…"></textarea>
         <div class="row" style="margin-top:10px;justify-content:space-between">
           <span id="charCounter" style="font-size:12px;color:var(--muted)">0 / 280 chars</span>
-          <button class="btn" onclick="saveDraft()">Save Local Draft</button>
+          <button type="button" class="btn" onclick="saveDraft()">Save Local Draft</button>
         </div>
       </div>
       <div class="card">
@@ -253,7 +298,7 @@ STUDIO_HTML = """<!DOCTYPE html>
       </div>
     </div>
 
-    <div id="tab-hosting" class="tab-panel" style="display:none">
+    <div id="tab-hosting" class="tab-panel" role="tabpanel" aria-labelledby="tab-btn-hosting" style="display:none" hidden>
       <div class="card">
         <h3>Local-Only vs. Intranet (LAN) Access</h3>
         <div id="hostingBox" style="font-size:13px;color:var(--muted)"></div>
@@ -277,8 +322,8 @@ STUDIO_HTML = """<!DOCTYPE html>
     </div>
   </main>
 
-  <div class="resizer" id="resRight"></div>
-  <aside class="rail right">
+  <div class="resizer" id="resRight" role="separator" aria-orientation="vertical" aria-label="Resize right safety and bridge panel" tabindex="0"></div>
+  <aside id="rightRail" class="rail right" aria-label="Safety policy and TWiN's Bridge status">
     <div class="card">
       <h3>Safety &amp; Policy</h3>
       <div id="policyBox" style="font-size:12px;color:var(--muted);line-height:1.7">Loading…</div>
@@ -290,13 +335,13 @@ STUDIO_HTML = """<!DOCTYPE html>
   </aside>
 </div>
 
-<div class="modal-backdrop" id="installModal">
+<div class="modal-backdrop" id="installModal" role="dialog" aria-modal="true" aria-labelledby="installModalTitle" hidden onclick="if(event.target===this)dismissInstall()">
   <div class="modal">
-    <h3 style="margin-top:0;color:var(--gold)">Install Roshi's X Studio as a Local Desktop App</h3>
+    <h3 id="installModalTitle" style="margin-top:0;color:var(--gold)">Install Roshi's X Studio as a Local Desktop App</h3>
     <p style="font-size:13px;color:var(--muted);line-height:1.5">Launch Roshi's X Studio directly from your Start Menu / Desktop in a clean chromeless window at <strong>https://roshi.x.local/</strong>.</p>
     <div class="row" style="justify-content:flex-end;margin-top:14px">
-      <button class="pill" onclick="dismissInstall()">Not now</button>
-      <button class="btn" onclick="triggerInstall()">Install App</button>
+      <button type="button" class="pill" onclick="dismissInstall()">Not now</button>
+      <button type="button" class="btn" onclick="triggerInstall()">Install App</button>
     </div>
   </div>
 </div>
@@ -312,17 +357,65 @@ window.addEventListener('beforeinstallprompt', (e) => {
   document.getElementById('installPill').style.display = 'inline-flex';
 });
 
-function switchTab(id, btn) {
-  document.querySelectorAll('.tab-panel').forEach(p => p.style.display = 'none');
-  document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
-  document.getElementById('tab-' + id).style.display = 'block';
-  if (btn) btn.classList.add('active');
+function switchTab(id, btn, focusTab) {
+  document.querySelectorAll('.tab-panel').forEach(p => {
+    const active = p.id === 'tab-' + id;
+    p.style.display = active ? 'block' : 'none';
+    p.hidden = !active;
+  });
+  document.querySelectorAll('#leftTabList .nav-btn').forEach(b => {
+    const active = b === btn || b.dataset.tab === id;
+    b.classList.toggle('active', active);
+    b.setAttribute('aria-selected', active ? 'true' : 'false');
+    b.setAttribute('tabindex', active ? '0' : '-1');
+    if (active && focusTab) b.focus();
+  });
 }
-function toggleLeft() { document.body.classList.toggle('hide-left'); }
-function toggleRight() { document.body.classList.toggle('hide-right'); }
-function toggleTheater() { document.body.classList.toggle('theater'); }
+(function wireLeftTabs() {
+  const bar = document.getElementById('leftTabList');
+  if (!bar) return;
+  bar.addEventListener('keydown', (e) => {
+    const tabs = Array.from(bar.querySelectorAll('[role="tab"]'));
+    const idx = tabs.indexOf(document.activeElement);
+    if (idx === -1) return;
+    let nextIdx = -1;
+    if (e.key === 'ArrowDown' || e.key === 'ArrowRight') nextIdx = (idx + 1) % tabs.length;
+    else if (e.key === 'ArrowUp' || e.key === 'ArrowLeft') nextIdx = (idx - 1 + tabs.length) % tabs.length;
+    else if (e.key === 'Home') nextIdx = 0;
+    else if (e.key === 'End') nextIdx = tabs.length - 1;
+    if (nextIdx >= 0) { e.preventDefault(); switchTab(tabs[nextIdx].dataset.tab, tabs[nextIdx], true); }
+  });
+})();
+function toggleLeft() {
+  const c = document.body.classList.toggle('hide-left');
+  const b = document.getElementById('toggleLeftBtn');
+  if (b) b.setAttribute('aria-expanded', c ? 'false' : 'true');
+}
+function toggleRight() {
+  const c = document.body.classList.toggle('hide-right');
+  const b = document.getElementById('toggleRightBtn');
+  if (b) b.setAttribute('aria-expanded', c ? 'false' : 'true');
+}
+function toggleTheater() {
+  const on = document.body.classList.toggle('theater');
+  const b = document.getElementById('toggleTheaterBtn');
+  if (b) b.setAttribute('aria-pressed', on ? 'true' : 'false');
+}
 function toggleFullscreen() { if (!document.fullscreenElement) document.documentElement.requestFullscreen().catch(()=>{}); else document.exitFullscreen().catch(()=>{}); }
+let modalLastFocus = null;
 document.addEventListener('keydown', (e) => {
+  const m = document.getElementById('installModal');
+  if (m && m.classList.contains('open')) {
+    if (e.key === 'Escape') { e.preventDefault(); dismissInstall(); return; }
+    if (e.key === 'Tab') {
+      const f = Array.from(m.querySelectorAll('button:not([disabled]), [href], input:not([disabled]), select:not([disabled]), [tabindex]:not([tabindex="-1"])'));
+      if (f.length) {
+        if (e.shiftKey && document.activeElement === f[0]) { e.preventDefault(); f[f.length - 1].focus(); }
+        else if (!e.shiftKey && document.activeElement === f[f.length - 1]) { e.preventDefault(); f[0].focus(); }
+      }
+      return;
+    }
+  }
   if (['INPUT','TEXTAREA','SELECT'].includes(document.activeElement.tagName)) return;
   if (e.key === 't' || e.key === 'T') toggleTheater();
   if (e.key === 'f' || e.key === 'F') toggleFullscreen();
@@ -432,15 +525,83 @@ async function toggleIntranet(enable) {
   loadOverview();
 }
 
-function openInstallModal() { document.getElementById('installModal').classList.add('open'); }
+function openInstallModal() {
+  const m = document.getElementById('installModal');
+  if (!m) return;
+  modalLastFocus = document.activeElement;
+  m.hidden = false; m.classList.add('open');
+  const f = m.querySelector('button:not([disabled])');
+  if (f) f.focus();
+}
 async function dismissInstall() {
-  document.getElementById('installModal').classList.remove('open');
+  const m = document.getElementById('installModal');
+  if (m) { m.classList.remove('open'); m.hidden = true; }
+  if (modalLastFocus && typeof modalLastFocus.focus === 'function') { try { modalLastFocus.focus(); } catch (_) {} }
+  modalLastFocus = null;
   await api('/api/v1/app/dismiss-install', { method: 'POST', headers: {'Content-Type':'application/json'}, body: '{}' });
 }
 async function triggerInstall() {
-  document.getElementById('installModal').classList.remove('open');
+  const m = document.getElementById('installModal');
+  if (m) { m.classList.remove('open'); m.hidden = true; }
   if (deferredPrompt) { deferredPrompt.prompt(); await deferredPrompt.userChoice; deferredPrompt = null; }
   await api('/api/v1/app/install', { method: 'POST', headers: {'Content-Type':'application/json'}, body: '{}' });
+}
+
+const STUDIO_LOCALES = ['en','es','fr','de','ja','ko','zh','ar','pt','hi'];
+const STUDIO_I18N = {
+  en: { skip_main: 'Skip to live X Studio workspace', studio_title: "Roshi's X Studio", studio_sub: "100% Local-First · TWiN's Bridge MV3 · Cadence Engine" },
+  es: { skip_main: 'Saltar al espacio de trabajo X', studio_title: 'Estudio X de Roshi', studio_sub: "100% local · TWiN's Bridge MV3 · Motor de cadencia" },
+  fr: { skip_main: 'Aller à l’espace de travail X', studio_title: 'Studio X de Roshi', studio_sub: "100% local · TWiN's Bridge MV3 · Moteur de cadence" },
+  de: { skip_main: 'Zum X-Arbeitsbereich springen', studio_title: 'Roshis X Studio', studio_sub: "100% lokal · TWiN's Bridge MV3 · Kadenz-Engine" },
+  ja: { skip_main: 'X ワークスペースへ移動', studio_title: 'Roshi X スタジオ', studio_sub: "100% ローカル · TWiN's Bridge MV3 · 投稿エンジン" },
+  ko: { skip_main: 'X 작업 공간으로 건너뛰기', studio_title: 'Roshi X 스튜디오', studio_sub: "100% 로컬 · TWiN's Bridge MV3 · 주기 엔진" },
+  zh: { skip_main: '跳到 X 工作区', studio_title: 'Roshi X 工作室', studio_sub: "100% 本地优先 · TWiN's Bridge MV3 · 调度引擎" },
+  ar: { skip_main: 'تخطي إلى مساحة عمل X', studio_title: 'استوديو X من Roshi', studio_sub: "محلي 100% · TWiN's Bridge MV3 · محرك الجدولة" },
+  pt: { skip_main: 'Ir para o espaço de trabalho X', studio_title: 'Estúdio X da Roshi', studio_sub: "100% local · TWiN's Bridge MV3 · Motor de cadência" },
+  hi: { skip_main: 'X कार्यक्षेत्र पर जाएं', studio_title: 'Roshi X स्टूडियो', studio_sub: "100% स्थानीय · TWiN's Bridge MV3 · कैडेंस इंजन" }
+};
+function normStudioLoc(t) {
+  if (!t) return '';
+  const raw = String(t).trim().replace(/_/g, '-');
+  try {
+    if (typeof Intl !== 'undefined' && typeof Intl.Locale === 'function') {
+      const b = (new Intl.Locale(raw)).language.toLowerCase();
+      if (STUDIO_LOCALES.includes(b)) return b;
+    }
+  } catch (_) {}
+  const sub = raw.split('-')[0].toLowerCase();
+  return STUDIO_LOCALES.includes(sub) ? sub : '';
+}
+function initStudioLoc() {
+  try { const q = normStudioLoc(new URLSearchParams(window.location.search || '').get('lang')); if (q) return q; } catch (_) {}
+  try { const sv = normStudioLoc(localStorage.getItem('roshi_locale')); if (sv) return sv; } catch (_) {}
+  const arr = [...(Array.isArray(navigator.languages) ? navigator.languages : []), navigator.language].filter(Boolean);
+  for (const tag of arr) { const hit = normStudioLoc(tag); if (hit) return hit; }
+  return 'en';
+}
+function applyStudioLoc(code, announce) {
+  const l = normStudioLoc(code) || 'en';
+  const d = STUDIO_I18N[l] || STUDIO_I18N.en;
+  document.documentElement.lang = l;
+  document.documentElement.dir = l === 'ar' ? 'rtl' : 'ltr';
+  document.querySelectorAll('[data-i18n]').forEach(el => {
+    const k = el.getAttribute('data-i18n');
+    if (k && d[k]) el.textContent = d[k];
+  });
+  const sel = document.getElementById('studioLangSelect');
+  if (sel) sel.value = l;
+  if (announce) {
+    const st = document.getElementById('studioLiveStatus');
+    if (st) st.textContent = 'Language switched to ' + l;
+  }
+}
+applyStudioLoc(initStudioLoc(), false);
+const langSel = document.getElementById('studioLangSelect');
+if (langSel) {
+  langSel.addEventListener('change', () => {
+    applyStudioLoc(langSel.value, true);
+    try { localStorage.setItem('roshi_locale', langSel.value); } catch (_) {}
+  });
 }
 
 loadOverview();

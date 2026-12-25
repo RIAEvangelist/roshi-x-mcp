@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" dir="ltr">
 <head>
 <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Privacy &amp; Safety — Roshi's X MCP</title>
@@ -7,18 +7,29 @@
 <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-<header class="nav">
-  <a class="brand" href="index.html"><img src="assets/logo.png" alt="Logo" />Roshi's X MCP</a>
-  <nav>
-    <a href="index.html">Overview</a>
-    <a href="surfaces.html">Surfaces &amp; Cadence</a>
-    <a href="tools.html">MCP Tools &amp; CLI</a>
-    <a class="active" href="security.html">Privacy &amp; Safety</a>
-    <a href="https://github.com/RIAEvangelist/roshi-x-mcp">GitHub Repo</a>
-  </nav>
+<a class="skip-link" href="#main-content" data-i18n="skip_to_content">Skip to main content</a>
+<header class="nav" role="banner">
+  <div class="nav-inner">
+    <a class="brand" href="index.html"><img src="assets/logo.png" alt="Roshi's X MCP logo" /> <span>Roshi's X MCP</span></a>
+    <div class="nav-actions">
+      <label for="site-lang-select" class="sr-only" data-i18n="lang_label">Language</label>
+      <select id="site-lang-select" class="lang-select" aria-label="Select language">
+        <option value="en">English</option><option value="es">Español</option><option value="fr">Français</option><option value="de">Deutsch</option><option value="ja">日本語</option><option value="ko">한국어</option><option value="zh">中文</option><option value="ar">العربية</option><option value="pt">Português</option><option value="hi">हिन्दी</option>
+      </select>
+      <button id="nav-toggle" class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-links" aria-label="Toggle navigation menu">☰</button>
+    </div>
+    <nav id="nav-links" aria-label="Primary navigation">
+      <a href="index.html" data-i18n="nav_overview">Overview</a>
+      <a href="surfaces.html" data-i18n="nav_surfaces">Surfaces &amp; Cadence</a>
+      <a href="tools.html" data-i18n="nav_tools">MCP Tools &amp; CLI</a>
+      <a class="active" aria-current="page" href="security.html" data-i18n="nav_security">Privacy &amp; Safety</a>
+      <a href="https://github.com/RIAEvangelist/roshi-x-mcp">GitHub Repo</a>
+    </nav>
+  </div>
 </header>
-<main>
-  <h1>Privacy, Security &amp; Dry-Run Safety</h1>
+<main id="main-content" tabindex="-1">
+  <div id="site-live-status" class="sr-only" role="status" aria-live="polite"></div>
+  <h1 data-i18n="security_title">Privacy, Security &amp; Dry-Run Safety</h1>
   <ul>
     <li><strong>Dry-Run First by Default:</strong> Every outbound post, thread, video upload, DM, and cadence enqueue defaults to <code>dry_run=True</code> and requires explicit <code>dry_run=False, confirm=True</code>.</li>
     <li><strong>DPAPI / Authenticated Encryption:</strong> Optional X API v2 OAuth2/Bearer tokens are encrypted at rest with Windows DPAPI or <code>0600</code> PBKDF2-HMAC-SHA256. Raw tokens and <code>auth_token</code> / <code>ct0</code> cookies are never echoed or logged.</li>
@@ -26,6 +37,7 @@
     <li><strong>Local-Only Default:</strong> Studio binds to <code>127.0.0.1</code> behind <code>https://roshi.x.local/</code>. Intranet (LAN) access is strictly opt-in with Bearer authentication and offline QR pairing.</li>
   </ul>
 </main>
-<footer>MIT © RIAEvangelist (Roshi) · <a href="https://github.com/RIAEvangelist/roshi-x-mcp">GitHub Repository</a></footer>
+<footer role="contentinfo">MIT © RIAEvangelist (Roshi) · <a href="https://github.com/RIAEvangelist/roshi-x-mcp">GitHub Repository</a></footer>
+<script src="i18n.js" defer></script>
 </body>
 </html>

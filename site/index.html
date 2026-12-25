@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" dir="ltr">
 <head>
 <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Roshi's X MCP — 100% Local-First X (Twitter) MCP</title>
@@ -7,34 +7,46 @@
 <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-<header class="nav">
-  <a class="brand" href="index.html"><img src="assets/logo.png" alt="Logo" />Roshi's X MCP</a>
-  <nav>
-    <a class="active" href="index.html">Overview</a>
-    <a href="surfaces.html">Surfaces &amp; Cadence</a>
-    <a href="tools.html">MCP Tools &amp; CLI</a>
-    <a href="security.html">Privacy &amp; Safety</a>
-    <a href="https://github.com/RIAEvangelist/roshi-x-mcp">GitHub Repo</a>
-  </nav>
+<a class="skip-link" href="#main-content" data-i18n="skip_to_content">Skip to main content</a>
+<header class="nav" role="banner">
+  <div class="nav-inner">
+    <a class="brand" href="index.html"><img src="assets/logo.png" alt="Roshi's X MCP logo" /> <span>Roshi's X MCP</span></a>
+    <div class="nav-actions">
+      <label for="site-lang-select" class="sr-only" data-i18n="lang_label">Language</label>
+      <select id="site-lang-select" class="lang-select" aria-label="Select language">
+        <option value="en">English</option><option value="es">Español</option><option value="fr">Français</option><option value="de">Deutsch</option><option value="ja">日本語</option><option value="ko">한국어</option><option value="zh">中文</option><option value="ar">العربية</option><option value="pt">Português</option><option value="hi">हिन्दी</option>
+      </select>
+      <button id="nav-toggle" class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-links" aria-label="Toggle navigation menu">☰</button>
+    </div>
+    <nav id="nav-links" aria-label="Primary navigation">
+      <a class="active" aria-current="page" href="index.html" data-i18n="nav_overview">Overview</a>
+      <a href="surfaces.html" data-i18n="nav_surfaces">Surfaces &amp; Cadence</a>
+      <a href="tools.html" data-i18n="nav_tools">MCP Tools &amp; CLI</a>
+      <a href="security.html" data-i18n="nav_security">Privacy &amp; Safety</a>
+      <a href="https://github.com/RIAEvangelist/roshi-x-mcp">GitHub Repo</a>
+    </nav>
+  </div>
 </header>
-<main>
+<main id="main-content" tabindex="-1">
+  <div id="site-live-status" class="sr-only" role="status" aria-live="polite"></div>
   <img class="hero-img" src="assets/roshi-x-mcp-header.png" alt="Roshi's X MCP Sanctuary Banner" />
   <h1>Roshi's X MCP</h1>
   <p>100% local-first X (Twitter) Model Context Protocol server powered by <strong>TWiN's Bridge MV3</strong> for <strong>Hermes, Antigravity, Claude Code, Codex, OpenClaw, goose, Cline, VS Code</strong>, and standalone CLI scripts.</p>
   <div class="notice"><strong>100% Local-First:</strong> Installed and run on hardware you own — never a cloud SaaS. Encrypted tokens, SQLite FTS5 vaults, recurring video cadences, and SHA-256 archives stay on your machine.</div>
   <div class="grid">
-    <div class="card"><h3>TWiN's Bridge MV3</h3><p>Attach directly to your signed-in Chrome/Edge X profile with zero CDP popups and Roshi's gold/cyan Under Agent Control indicator.</p></div>
-    <div class="card"><h3>Series Cadence Engine</h3><p>Schedule multi-episode video and thread rollouts with timezone-aware weekday slots, collision avoidance, and dry-run previews.</p></div>
-    <div class="card"><h3>Native Video Uploader</h3><p>Upload large <code>.mp4</code>/<code>.mov</code> videos via TWiN's Bridge with completion polling, thread follow-ups, and queue execution.</p></div>
-    <div class="card"><h3>SHA-256 FTS5 Vault</h3><p>Sync live timelines, DMs, mentions, bookmarks, and offline X Data Archive ZIPs with full-text search and manifest verification.</p></div>
+    <div class="card"><h2>TWiN's Bridge MV3</h2><p>Attach directly to your signed-in Chrome/Edge X profile with zero CDP popups and Roshi's gold/cyan Under Agent Control indicator.</p></div>
+    <div class="card"><h2>Series Cadence Engine</h2><p>Schedule multi-episode video and thread rollouts with timezone-aware weekday slots, collision avoidance, and dry-run previews.</p></div>
+    <div class="card"><h2>Native Video Uploader</h2><p>Upload large <code>.mp4</code>/<code>.mov</code> videos via TWiN's Bridge with completion polling, thread follow-ups, and queue execution.</p></div>
+    <div class="card"><h2>SHA-256 FTS5 Vault</h2><p>Sync live timelines, DMs, mentions, bookmarks, and offline X Data Archive ZIPs with full-text search and manifest verification.</p></div>
   </div>
   <h2>Quick Install</h2>
-  <pre>git clone https://github.com/RIAEvangelist/roshi-x-mcp.git
+  <pre><code>git clone https://github.com/RIAEvangelist/roshi-x-mcp.git
 cd roshi-x-mcp
 pip install -e .
-roshi-x-cli doctor</pre>
+roshi-x-cli doctor</code></pre>
   <p><strong>Available On:</strong> <a href="https://github.com/RIAEvangelist/roshi-x-mcp">GitHub</a> · <a href="https://pypi.org/project/roshi-x-mcp/">PyPI</a> · <a href="https://registry.modelcontextprotocol.io/v0.1/servers?search=io.github.RIAEvangelist/roshi-x-mcp">Official MCP Registry</a> · <a href="https://glama.ai/mcp/servers/@RIAEvangelist/roshi-x-mcp">Glama Directory</a></p>
 </main>
-<footer>MIT © RIAEvangelist (Roshi) · Runs 100% locally at <code>https://roshi.x.local/</code></footer>
+<footer role="contentinfo">MIT © RIAEvangelist (Roshi) · Runs 100% locally at <code>https://roshi.x.local/</code></footer>
+<script src="i18n.js" defer></script>
 </body>
 </html>

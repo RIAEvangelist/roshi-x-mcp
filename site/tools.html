@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" dir="ltr">
 <head>
 <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>MCP Tools &amp; CLI — Roshi's X MCP</title>
@@ -7,18 +7,29 @@
 <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-<header class="nav">
-  <a class="brand" href="index.html"><img src="assets/logo.png" alt="Logo" />Roshi's X MCP</a>
-  <nav>
-    <a href="index.html">Overview</a>
-    <a href="surfaces.html">Surfaces &amp; Cadence</a>
-    <a class="active" href="tools.html">MCP Tools &amp; CLI</a>
-    <a href="security.html">Privacy &amp; Safety</a>
-    <a href="https://github.com/RIAEvangelist/roshi-x-mcp">GitHub Repo</a>
-  </nav>
+<a class="skip-link" href="#main-content" data-i18n="skip_to_content">Skip to main content</a>
+<header class="nav" role="banner">
+  <div class="nav-inner">
+    <a class="brand" href="index.html"><img src="assets/logo.png" alt="Roshi's X MCP logo" /> <span>Roshi's X MCP</span></a>
+    <div class="nav-actions">
+      <label for="site-lang-select" class="sr-only" data-i18n="lang_label">Language</label>
+      <select id="site-lang-select" class="lang-select" aria-label="Select language">
+        <option value="en">English</option><option value="es">Español</option><option value="fr">Français</option><option value="de">Deutsch</option><option value="ja">日本語</option><option value="ko">한국어</option><option value="zh">中文</option><option value="ar">العربية</option><option value="pt">Português</option><option value="hi">हिन्दी</option>
+      </select>
+      <button id="nav-toggle" class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-links" aria-label="Toggle navigation menu">☰</button>
+    </div>
+    <nav id="nav-links" aria-label="Primary navigation">
+      <a href="index.html" data-i18n="nav_overview">Overview</a>
+      <a href="surfaces.html" data-i18n="nav_surfaces">Surfaces &amp; Cadence</a>
+      <a class="active" aria-current="page" href="tools.html" data-i18n="nav_tools">MCP Tools &amp; CLI</a>
+      <a href="security.html" data-i18n="nav_security">Privacy &amp; Safety</a>
+      <a href="https://github.com/RIAEvangelist/roshi-x-mcp">GitHub Repo</a>
+    </nav>
+  </div>
 </header>
-<main>
-  <h1>MCP Tools &amp; Standalone CLI</h1>
+<main id="main-content" tabindex="-1">
+  <div id="site-live-status" class="sr-only" role="status" aria-live="polite"></div>
+  <h1 data-i18n="tools_title">MCP Tools &amp; Standalone CLI</h1>
   <p>Works across <strong>Hermes, OpenClaw, goose, Cline, Antigravity, Claude Code, Codex, and VS Code</strong> over stdio, Streamable HTTP, or <code>roshi-x-cli</code>.</p>
   <ul>
     <li><code>x_doctor</code> · <code>list_accounts</code> · <code>connect_x_browser</code> · <code>sync_x_surface</code></li>
@@ -29,14 +40,15 @@
     <li><code>manage_privacy_policy</code> · <code>manage_hosting</code> · <code>open_dashboard</code></li>
   </ul>
   <h2>CLI Quick Reference</h2>
-  <pre>roshi-x-cli doctor
+  <pre><code>roshi-x-cli doctor
 roshi-x-cli connect
 roshi-x-cli sync home --limit 25
 roshi-x-cli cadence list
 roshi-x-cli cadence plan --slug roshi-mcps
 roshi-x-cli schedule due
-roshi-x-cli hosting open-dashboard</pre>
+roshi-x-cli hosting open-dashboard</code></pre>
 </main>
-<footer>MIT © RIAEvangelist (Roshi) · <a href="https://github.com/RIAEvangelist/roshi-x-mcp">GitHub Repository</a></footer>
+<footer role="contentinfo">MIT © RIAEvangelist (Roshi) · <a href="https://github.com/RIAEvangelist/roshi-x-mcp">GitHub Repository</a></footer>
+<script src="i18n.js" defer></script>
 </body>
 </html>
